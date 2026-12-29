@@ -3,6 +3,7 @@ import React from "react";
 interface TorgayLogoProps {
   variant?: "light" | "dark";
   className?: string;
+  lazy?: boolean;
 }
 
 /**
@@ -11,6 +12,7 @@ interface TorgayLogoProps {
 export function TorgayLogo({
   variant = "dark",
   className = "h-10 w-auto",
+  lazy = false,
 }: TorgayLogoProps) {
   const src =
     variant === "dark"
@@ -23,6 +25,8 @@ export function TorgayLogo({
       alt="Torgay Otomotiv"
       width={956}
       height={336}
+      loading={lazy ? "lazy" : undefined}
+      decoding="async"
       className={`object-contain select-none ${className}`}
     />
   );

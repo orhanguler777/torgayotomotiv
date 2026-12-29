@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 import {
   MapPin,
   Phone,
@@ -8,7 +9,7 @@ import {
   WhatsappLogo,
   EnvelopeSimple,
 } from "@phosphor-icons/react/dist/ssr";
-import { BUSINESS } from "@/data/site-data";
+import { BUSINESS, SERVICES } from "@/data/site-data";
 import { TorgayLogo } from "./TorgayLogo";
 
 export function LocationFooter() {
@@ -140,9 +141,11 @@ export function LocationFooter() {
 
       <footer className="bg-[#0D131A] text-slate-300">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
-            <div className="md:col-span-5">
-              <TorgayLogo variant="dark" className="h-11 w-auto" />
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <Link href="/" aria-label="Torgay Otomotiv Ana Sayfa">
+                <TorgayLogo variant="dark" lazy className="h-11 w-auto" />
+              </Link>
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
                 Alanya Kestel’de tüm marka araçlar için periyodik bakım, arıza
                 tespiti, beyin tamiri, şanzıman adaptasyonu ve kaporta-boya
@@ -150,35 +153,58 @@ export function LocationFooter() {
               </p>
             </div>
 
-            <div className="md:col-span-3">
+            <div className="lg:col-span-3">
+              <p className="text-xs font-semibold uppercase tracking-wider text-white">
+                Hizmetlerimiz
+              </p>
+              <ul className="mt-3 space-y-2 text-sm">
+                {SERVICES.map((service) => (
+                  <li key={service.id}>
+                    <Link
+                      href={`/hizmetler/${service.id}`}
+                      className="transition-colors hover:text-white"
+                    >
+                      {service.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="lg:col-span-2">
               <p className="text-xs font-semibold uppercase tracking-wider text-white">
                 Hızlı Bağlantılar
               </p>
               <ul className="mt-3 space-y-2 text-sm">
                 <li>
-                  <a href="#hizmetler" className="transition-colors hover:text-white">
-                    Hizmetlerimiz
-                  </a>
+                  <Link href="/#hizmetler" className="transition-colors hover:text-white">
+                    Tüm Hizmetler
+                  </Link>
                 </li>
                 <li>
-                  <a href="#neden-biz" className="transition-colors hover:text-white">
-                    Neden Torgay Otomotiv?
-                  </a>
+                  <Link href="/#neden-biz" className="transition-colors hover:text-white">
+                    Neden Biz?
+                  </Link>
                 </li>
                 <li>
-                  <a href="#randevu" className="transition-colors hover:text-white">
-                    Online Randevu Talebi
-                  </a>
+                  <Link href="/#randevu" className="transition-colors hover:text-white">
+                    Online Randevu
+                  </Link>
                 </li>
                 <li>
-                  <a href="#yorumlar" className="transition-colors hover:text-white">
+                  <Link href="/#yorumlar" className="transition-colors hover:text-white">
                     Müşteri Yorumları
-                  </a>
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/#rehber" className="transition-colors hover:text-white">
+                    Bakım Rehberi
+                  </Link>
                 </li>
               </ul>
             </div>
 
-            <div className="md:col-span-4">
+            <div className="min-w-0 lg:col-span-3">
               <p className="text-xs font-semibold uppercase tracking-wider text-white">
                 İletişim
               </p>
@@ -193,13 +219,13 @@ export function LocationFooter() {
                   </a>
                 </li>
                 <li>
-                  <a
-                    href={`mailto:${BUSINESS.email}`}
-                    className="inline-flex items-center gap-2 transition-colors hover:text-white"
-                  >
-                    <EnvelopeSimple size={16} weight="bold" className="text-[#3B93E8]" />
-                    <span>{BUSINESS.email}</span>
-                  </a>
+                    <a
+                      href={`mailto:${BUSINESS.email}`}
+                      className="inline-flex max-w-full items-center gap-2 break-all transition-colors hover:text-white"
+                    >
+                      <EnvelopeSimple size={16} weight="bold" className="shrink-0 text-[#3B93E8]" />
+                      <span>{BUSINESS.email}</span>
+                    </a>
                 </li>
                 <li>
                   <a

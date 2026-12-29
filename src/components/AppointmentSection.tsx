@@ -86,6 +86,16 @@ export function AppointmentSection({
   useEffect(() => {
     setOrderCode(generateOrderCode());
     setMinDate(getTodayIso());
+    const params = new URLSearchParams(window.location.search);
+    const serviceFromUrl = params.get("hizmet");
+    if (serviceFromUrl) {
+      const found = FORM_SERVICE_OPTIONS.find((s) => s.id === serviceFromUrl);
+      if (found) {
+        setSelectedServices((prev) =>
+          prev.includes(found.label) ? prev : [...prev, found.label]
+        );
+      }
+    }
   }, []);
 
   useEffect(() => {

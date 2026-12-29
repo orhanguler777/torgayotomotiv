@@ -48,7 +48,11 @@ export function WhyUsSection() {
             <div className="overflow-hidden rounded-xl border border-slate-200 bg-[#0D131A]">
               <img
                 src="/images/service-detailing.jpg"
-                alt="Torgay Otomotiv pasta cila ve profesyonel araç bakım atölyesi"
+                alt="Alanya Kestel Torgay Otomotiv pasta cila ve profesyonel araç bakım atölyesi"
+                width={1344}
+                height={756}
+                loading="lazy"
+                decoding="async"
                 className="aspect-[4/3] w-full object-cover"
               />
             </div>

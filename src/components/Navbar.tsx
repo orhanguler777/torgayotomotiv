@@ -1,16 +1,17 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { List, Phone, X, CalendarCheck } from "@phosphor-icons/react";
 import { TorgayLogo } from "./TorgayLogo";
 import { BUSINESS } from "@/data/site-data";
 
 const NAV_LINKS = [
-  { label: "Hizmetler", href: "#hizmetler" },
-  { label: "Neden Biz", href: "#neden-biz" },
-  { label: "Yorumlar", href: "#yorumlar" },
-  { label: "Rehber", href: "#rehber" },
-  { label: "İletişim", href: "#iletisim" },
+  { label: "Hizmetler", href: "/#hizmetler" },
+  { label: "Neden Biz", href: "/#neden-biz" },
+  { label: "Yorumlar", href: "/#yorumlar" },
+  { label: "Rehber", href: "/#rehber" },
+  { label: "İletişim", href: "/#iletisim" },
 ];
 
 export function Navbar() {
@@ -19,26 +20,26 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 h-[72px] w-full border-b border-white/10 bg-[#0D131A]/95 backdrop-blur-md">
       <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <a
-          href="#"
+        <Link
+          href="/"
           className="flex shrink-0 items-center"
           aria-label="Torgay Otomotiv Ana Sayfa"
         >
           <TorgayLogo variant="dark" className="h-10 w-auto sm:h-11" />
-        </a>
+        </Link>
 
         <nav
           className="hidden items-center gap-8 lg:flex"
           aria-label="Ana menü"
         >
           {NAV_LINKS.map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
               className="whitespace-nowrap text-sm font-medium text-slate-300 transition-colors hover:text-white"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -53,13 +54,13 @@ export function Navbar() {
             </span>
           </a>
 
-          <a
-            href="#randevu"
+          <Link
+            href="/#randevu"
             className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-[#1B6BB5] px-4 py-2 text-sm font-semibold text-white transition-all hover:bg-[#145390] active:scale-[0.98]"
           >
             <CalendarCheck size={17} weight="bold" />
             <span>Randevu Al</span>
-          </a>
+          </Link>
         </div>
 
         <button
@@ -77,14 +78,14 @@ export function Navbar() {
         <div className="border-b border-white/10 bg-[#0D131A] px-4 pb-5 pt-3 lg:hidden">
           <nav className="flex flex-col gap-1" aria-label="Mobil menü">
             {NAV_LINKS.map((item) => (
-              <a
+              <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
                 className="rounded-lg px-3 py-2.5 text-base font-medium text-slate-200 transition-colors hover:bg-white/5 hover:text-white"
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
           </nav>
 
@@ -96,14 +97,14 @@ export function Navbar() {
               <Phone size={16} weight="bold" className="text-[#3B93E8]" />
               <span>{BUSINESS.phoneDisplay}</span>
             </a>
-            <a
-              href="#randevu"
+            <Link
+              href="/#randevu"
               onClick={() => setMobileOpen(false)}
               className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1B6BB5] px-4 py-2.5 text-sm font-semibold text-white"
             >
               <CalendarCheck size={17} weight="bold" />
               <span>Randevu Al</span>
-            </a>
+            </Link>
           </div>
         </div>
       )}

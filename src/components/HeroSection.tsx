@@ -1,20 +1,24 @@
-"use client";
-
 import React from "react";
-import { motion, useReducedMotion } from "motion/react";
-import { CalendarCheck, Phone, MapPin, Clock } from "@phosphor-icons/react";
+import {
+  CalendarCheck,
+  Phone,
+  MapPin,
+  Clock,
+} from "@phosphor-icons/react/dist/ssr";
 import { BUSINESS } from "@/data/site-data";
 
 export function HeroSection() {
-  const reduceMotion = useReducedMotion();
-
   return (
     <section className="relative overflow-hidden bg-[#0D131A] text-white">
       {/* Arka plan atölye görseli */}
       <div className="absolute inset-0">
         <img
           src="/images/hero-workshop.jpg"
-          alt="Torgay Otomotiv modern araç bakım ve arıza tespit atölyesi"
+          alt="Alanya Kestel Torgay Otomotiv modern araç bakım ve arıza tespit atölyesi"
+          width={1344}
+          height={756}
+          fetchPriority="high"
+          decoding="async"
           className="h-full w-full object-cover object-center opacity-85"
         />
         <div
@@ -28,17 +32,12 @@ export function HeroSection() {
       </div>
 
       <div className="relative mx-auto flex max-w-7xl flex-col justify-between px-4 pb-6 pt-12 sm:px-6 md:pb-7 md:pt-14 lg:px-8 lg:pt-16">
-        <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-2xl"
-        >
+        <div className="max-w-2xl">
           <h1
             className="font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-white drop-shadow-sm sm:text-5xl lg:text-[54px]"
             style={{ fontFamily: "var(--font-outfit), sans-serif" }}
           >
-            Aracınızın bakımını{" "}
+            Alanya oto tamir ve bakımını{" "}
             <span className="text-[#4CA3F5]">uzmanına</span> emanet edin.
           </h1>
 
@@ -64,7 +63,7 @@ export function HeroSection() {
               <span className="font-mono">{BUSINESS.phoneDisplay}</span>
             </a>
           </div>
-        </motion.div>
+        </div>
 
         {/* Alt konum & saat bilgi şeridi */}
         <div className="mt-8 flex flex-col gap-2.5 border-t border-white/20 pt-4 text-xs text-slate-200 sm:flex-row sm:items-center sm:justify-between sm:text-sm">

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import {
   Wrench,
@@ -68,7 +69,11 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                 {service.image && (
                   <img
                     src={service.image}
-                    alt={service.title}
+                    alt={service.imageAlt}
+                    width={1344}
+                    height={756}
+                    loading="lazy"
+                    decoding="async"
                     className="absolute inset-0 h-full w-full object-cover object-center opacity-75 transition-transform duration-500 group-hover:scale-105"
                   />
                 )}
@@ -85,23 +90,36 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                     className="text-2xl font-bold tracking-tight text-white"
                     style={{ fontFamily: "var(--font-outfit), sans-serif" }}
                   >
-                    {service.title}
+                    <Link
+                      href={`/hizmetler/${service.id}`}
+                      className="transition-colors hover:text-[#60AEFA]"
+                    >
+                      {service.title}
+                    </Link>
                   </h3>
                   <p className="mt-2 max-w-lg text-sm leading-relaxed text-slate-200">
                     {service.description}
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => onSelectService(service.id)}
-                    className="mt-5 inline-flex items-center gap-2 whitespace-nowrap text-sm font-semibold text-[#60AEFA] transition-colors hover:text-white"
-                  >
-                    <span>Bu hizmet için randevu oluştur</span>
-                    <ArrowRight
-                      size={16}
-                      weight="bold"
-                      className="transition-transform group-hover:translate-x-1"
-                    />
-                  </button>
+                  <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
+                    <button
+                      type="button"
+                      onClick={() => onSelectService(service.id)}
+                      className="inline-flex items-center gap-2 whitespace-nowrap text-sm font-semibold text-[#60AEFA] transition-colors hover:text-white active:scale-[0.98]"
+                    >
+                      <span>Bu hizmet için randevu oluştur</span>
+                      <ArrowRight
+                        size={16}
+                        weight="bold"
+                        className="transition-transform group-hover:translate-x-1"
+                      />
+                    </button>
+                    <Link
+                      href={`/hizmetler/${service.id}`}
+                      className="whitespace-nowrap text-xs font-medium text-slate-300 underline decoration-white/30 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
+                    >
+                      Detaylı bilgi
+                    </Link>
+                  </div>
                 </div>
               </motion.article>
             );
@@ -124,7 +142,11 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                 {service.image && (
                   <img
                     src={service.image}
-                    alt={service.title}
+                    alt={service.imageAlt}
+                    width={1344}
+                    height={756}
+                    loading="lazy"
+                    decoding="async"
                     className="absolute inset-0 h-full w-full object-cover object-center opacity-75 transition-transform duration-500 group-hover:scale-105"
                   />
                 )}
@@ -141,23 +163,36 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                     className="text-xl font-bold tracking-tight text-white"
                     style={{ fontFamily: "var(--font-outfit), sans-serif" }}
                   >
-                    {service.title}
+                    <Link
+                      href={`/hizmetler/${service.id}`}
+                      className="transition-colors hover:text-[#60AEFA]"
+                    >
+                      {service.title}
+                    </Link>
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate-200">
                     {service.description}
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => onSelectService(service.id)}
-                    className="mt-4 inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-semibold text-[#60AEFA] transition-colors hover:text-white"
-                  >
-                    <span>Randevuya ekle</span>
-                    <ArrowRight
-                      size={15}
-                      weight="bold"
-                      className="transition-transform group-hover:translate-x-1"
-                    />
-                  </button>
+                  <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+                    <button
+                      type="button"
+                      onClick={() => onSelectService(service.id)}
+                      className="inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-semibold text-[#60AEFA] transition-colors hover:text-white active:scale-[0.98]"
+                    >
+                      <span>Randevuya ekle</span>
+                      <ArrowRight
+                        size={15}
+                        weight="bold"
+                        className="transition-transform group-hover:translate-x-1"
+                      />
+                    </button>
+                    <Link
+                      href={`/hizmetler/${service.id}`}
+                      className="whitespace-nowrap text-xs font-medium text-slate-300 underline decoration-white/30 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
+                    >
+                      Detaylı bilgi
+                    </Link>
+                  </div>
                 </div>
               </motion.article>
             );
