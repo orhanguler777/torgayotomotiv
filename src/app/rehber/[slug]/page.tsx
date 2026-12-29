@@ -23,6 +23,7 @@ import {
 } from "@/data/site-data";
 import { buildGuideJsonLd } from "@/lib/seo";
 
+export const dynamic = "force-static";
 export const dynamicParams = false;
 
 type PageParams = Promise<{ slug: string }>;

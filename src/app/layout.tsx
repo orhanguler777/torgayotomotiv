@@ -49,6 +49,7 @@ export const metadata: Metadata = {
   creator: "Torgay Otomotiv",
   publisher: "Torgay Otomotiv",
   category: "automotive",
+  manifest: "/manifest.webmanifest",
   alternates: {
     canonical: "/",
   },

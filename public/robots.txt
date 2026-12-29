@@ -1,0 +1,13 @@
+User-Agent: *
+Allow: /
+Disallow: /api/
+
+User-Agent: GPTBot
+User-Agent: OAI-SearchBot
+User-Agent: ClaudeBot
+User-Agent: PerplexityBot
+Allow: /
+Disallow: /api/
+
+Host: https://torgayotomotiv.com
+Sitemap: https://torgayotomotiv.com/sitemap.xml
